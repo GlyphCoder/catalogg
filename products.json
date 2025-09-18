@@ -1,0 +1,137 @@
+[
+    {
+        "id": 1,
+        "name": "Control Module MR2",
+        "partNumber": "A 007 446 88 40/001",
+        "description": "MADE IN INDIA",
+        "company": "",
+        "images": ["pasted-image.jpeg", "pasted-image 1.jpeg"],
+        "category": "module"
+    },
+    {
+        "id": 2,
+        "name": "Control Module MCM2.1",
+        "partNumber": "A 002 446 62 35/001",
+        "description": "C_EUB ROM AC MADE IN GERMANY",
+        "company": "",
+        "images": ["pasted-image 2.jpeg","pasted-image 3.jpeg"],
+        "category": "module"
+    },
+    {
+        "id": 3,
+        "name": "Control Module ACM3",
+        "partNumber": "A 001 446 74 54/003",
+        "description": "QS2 EURO ROM MADE IN CZ",
+        "company": "",
+        "images": ["pasted-image 4.jpeg","pasted-image 5.jpeg"],
+        "category": "module"
+    },
+    {
+        "id": 4,
+        "name": "H-BRIDGE ECU (H4/H6/N4/N6)",
+        "partNumber": "F6N15400",
+        "description": "18/10/2023 MADE IN INDIA",
+        "company": "BOSCH",
+        "images": ["pasted-image 6.jpeg","pasted-image 7.jpeg"],
+        "category": "ecu"
+    },
+    {
+        "id": 5,
+        "name": "ABS - D 4S/4M 24V",
+        "partNumber": "445 004 402 0",
+        "description": "MADE IN POLAND",
+        "company": "WABCO",
+        "images": ["pasted-image 14.jpeg","pasted-image 15.jpeg"],
+        "category": "module"
+    },
+    {
+        "id": 6,
+        "name": "ECM JO8C-TT",
+        "partNumber": "DC 24V 58108 NO.- 407915-3320",
+        "description": "MADE IN JAPAN",
+        "company": "ZEXEL",
+        "images": ["pasted-image 17.jpeg","pasted-image 18.jpeg"],
+        "category": "ecu"
+    },
+    {
+        "id": 7,
+        "name": "ELECTRONIC CPC/FR CONTROL UNIT",
+        "partNumber": "A 002 446 34 02",
+        "description": "FOR MERCEDES BENZ 27-2-11",
+        "company": "CONTINENTAL",
+        "images": ["pasted-image 19.jpeg","pasted-image 20.jpeg"],
+        "category": "module"
+    },
+    {
+        "id": 8,
+        "name": "CONTROL DEVICE CPC3",
+        "partNumber": "A 004 446 75 02/003 E1",
+        "description": "MADE IN MALAYSIA",
+        "company": "",
+        "images": ["pasted-image 24.jpeg","pasted-image 25.jpeg"],
+        "category": "module"
+    },
+    {
+        "id": 9,
+        "name": "CONTROL DEVICE CPC5",
+        "partNumber": "A 055 446 23 02/001",
+        "description": "MADE IN ROMANIA",
+        "company": "BOSCH",
+        "images": ["pasted-image 27.jpeg","pasted-image 29.jpeg"],
+        "category": "module"
+    },
+    {
+        "id": 10,
+        "name": "ESP CONTROL UNIT ECU/ESC",
+        "partNumber": "446 065 030 0",
+        "description": "MADE IN GERMANY",
+        "company": "WABCO",
+        "images": ["pasted-image 28.jpeg","pasted-image 30.jpeg"],
+        "category": "ecu"
+    },
+    {
+        "id": 11,
+        "name": "IECU",
+        "partNumber": "22355617-P03",
+        "description": "S/N 18330816 MADE IN ROMANIA",
+        "company": "EICHER",
+        "images": ["pasted-image 31.jpeg","pasted-image 32.jpeg"],
+        "category": "ecu"
+    },
+    {
+        "id": 12,
+        "name": "SNS UNIVOLT GEN 4.0",
+        "partNumber": "570915400109",
+        "description": "FOR TATA R-058086 MADE IN PRC",
+        "company": "",
+        "images": ["pasted-image 54.jpeg","pasted-image 44.jpeg"],
+        "category": "sensor"
+    },
+    {
+        "id": 13,
+        "name": "EGS- PM2.1 PARTICULATE MATTER SENSOR",
+        "partNumber": "A 001 153 56 28/003",
+        "description": "FOR MERCADES MADE IN GERMANY",
+        "company": "BOSCH",
+        "images": ["pasted-image 23.jpeg","pasted-image 32.jpeg"],
+        "category": "sensor"
+    },
+    {
+        "id": 14,
+        "name": "EXHAUST CLEANING PUMP",
+        "partNumber": "A0001408678/A0865734",
+        "description": "Adblue doser",
+        "company": "",
+        "images": ["pasted-image 74.jpeg","pasted-image 75.jpeg"],
+        "category": "pump"
+    },
+    {
+        "id": 15,
+        "name": "DEF PUMP",
+        "partNumber": "A000 140 7678",
+        "description": "SCR, NOX ADBLUE",
+        "company": "",
+        "images": ["pasted-image 76.jpeg","pasted-image 77.jpeg"],
+        "category": "pump"
+    }
+]
