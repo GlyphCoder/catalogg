@@ -1,0 +1,69 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ product.name }} - MSHAH TUBES{% endblock %}
+
+{% block content %}
+<div class="product-detail">
+    <div class="product-header">
+        <h1>{{ product.name }}</h1>
+        <p class="part-number">{{ product.part_number }}</p>
+        {% if product.company %}
+            <p class="company">Manufacturer: {{ product.company }}</p>
+        {% endif %}
+    </div>
+    
+    <div class="product-content">
+        <div class="product-images">
+            {% if product.images.all %}
+                <div class="main-image">
+                    <img src="{{ product.images.first.image.url }}" alt="{{ product.name }}">
+                </div>
+                {% if product.images.count > 1 %}
+                    <div class="image-gallery">
+                        {% for image in product.images.all %}
+                            <div class="thumbnail">
+                                <img src="{{ image.image.url }}" alt="{{ image.alt_text|default:product.name }}">
+                            </div>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+            {% else %}
+                <div class="no-image">
+                    <i class="fas fa-image"></i>
+                    <p>No images available</p>
+                </div>
+            {% endif %}
+        </div>
+        
+        <div class="product-info">
+            <div class="description">
+                <h3>Description</h3>
+                <p>{{ product.description }}</p>
+            </div>
+            
+            <div class="specifications">
+                <h3>Specifications</h3>
+                <ul>
+                    <li><strong>Category:</strong> {{ product.category.name }}</li>
+                    <li><strong>Part Number:</strong> {{ product.part_number }}</li>
+                    {% if product.stock %}
+                        <li><strong>Stock:</strong> {{ product.stock }} units</li>
+                    {% endif %}
+                    {% if product.price %}
+                        <li><strong>Price:</strong> ${{ product.price }}</li>
+                    {% endif %}
+                </ul>
+            </div>
+            
+            <div class="actions">
+                <a href="{% url 'products:product_list' %}" class="btn btn-secondary">Back to Products</a>
+                {% if user.is_staff %}
+                    <a href="{% url 'admin:products_product_change' product.id %}" class="btn btn-primary">Edit Product</a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+

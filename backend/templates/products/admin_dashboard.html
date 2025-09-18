@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Admin Dashboard - MSHAH TUBES{% endblock %}
+
+{% block content %}
+<div class="admin-dashboard">
+    <h1>Admin Dashboard</h1>
+    
+    <div class="dashboard-stats">
+        <div class="stat-card">
+            <h3>Total Products</h3>
+            <p class="stat-number">{{ total_products }}</p>
+        </div>
+        <div class="stat-card">
+            <h3>Total Inquiries</h3>
+            <p class="stat-number">{{ total_inquiries }}</p>
+        </div>
+    </div>
+    
+    <div class="dashboard-sections">
+        <div class="section">
+            <h2>Recent Products</h2>
+            <div class="product-list">
+                {% for product in products|slice:":5" %}
+                <div class="product-item">
+                    <h4>{{ product.name }}</h4>
+                    <p>Part: {{ product.part_number }}</p>
+                    <p>Category: {{ product.category.name }}</p>
+                </div>
+                {% endfor %}
+            </div>
+            <a href="{% url 'products:manage_products' %}" class="btn btn-primary">Manage All Products</a>
+        </div>
+        
+        <div class="section">
+            <h2>Recent Inquiries</h2>
+            <div class="inquiry-list">
+                {% for inquiry in inquiries|slice:":5" %}
+                <div class="inquiry-item">
+                    <h4>{{ inquiry.name }}</h4>
+                    <p>Email: {{ inquiry.email }}</p>
+                    <p>Phone: {{ inquiry.phone }}</p>
+                    <p>Status: {{ inquiry.status }}</p>
+                    <p>Date: {{ inquiry.created_at|date:"M d, Y" }}</p>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+

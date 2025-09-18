@@ -1,0 +1,232 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="search-filter">
+    <input type="text" id="search" placeholder="Search parts..." value="{{ search_query }}">
+    <select id="filter">
+        <option value="all">All Categories</option>
+        {% for category in categories %}
+            <option value="{{ category.slug }}" {% if selected_category == category.slug %}selected{% endif %}>
+                {{ category.name }}
+            </option>
+        {% endfor %}
+    </select>
+</div>
+
+<div class="products-grid" id="products">
+    {% if products %}
+        {% for product in products %}
+            <div class="product-card" data-product-id="{{ product.id }}">
+                <div class="product-image">
+                    {% if product.images.all %}
+                        <img src="{{ product.images.first.image.url }}" alt="{{ product.name }}">
+                    {% else %}
+                        <i class="fas fa-image" style="font-size: 3rem; color: #555;"></i>
+                    {% endif %}
+                </div>
+                <div class="product-info">
+                    <h3>{{ product.name }}</h3>
+                    <p class="part-number">{{ product.part_number }}</p>
+                    {% if product.company %}
+                        <p class="company">{{ product.company }}</p>
+                    {% endif %}
+                    <button class="add-to-cart" data-id="{{ product.id }}">Add to Cart</button>
+                </div>
+            </div>
+        {% endfor %}
+    {% else %}
+        <p class="no-results">No products found matching your criteria.</p>
+    {% endif %}
+</div>
+
+<!-- Product Modal -->
+<div class="modal" id="product-modal">
+    <div class="modal-content">
+        <span class="close">&times;</span>
+        <div class="modal-body">
+            <div class="product-images">
+                <div class="main-image">
+                    <img id="modal-main-image" src="" alt="">
+                </div>
+                <div class="thumbnail-container" id="thumbnails"></div>
+            </div>
+            <div class="product-details">
+                <h2 id="modal-product-name"></h2>
+                <p class="part-number" id="modal-part-number"></p>
+                <p class="company" id="modal-company"></p>
+                <p class="description" id="modal-description"></p>
+                <button class="add-to-cart" id="modal-add-to-cart">Add to Cart</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Cart Sidebar -->
+<div class="cart-sidebar" id="cart-sidebar">
+    <div class="cart-header">
+        <h3>Your Cart</h3>
+        <span class="close-cart">&times;</span>
+    </div>
+    <div class="cart-items" id="cart-items">
+        <!-- Cart items will be loaded here -->
+    </div>
+    <div class="cart-footer">
+        <button class="contact-btn" id="contact-btn">Contact Me</button>
+    </div>
+</div>
+
+<!-- Contact Form Modal -->
+<div class="modal" id="contact-modal">
+    <div class="modal-content">
+        <span class="close-contact">&times;</span>
+        <h2>Contact Information</h2>
+        <form id="contact-form">
+            <div class="form-group">
+                <label for="name">Full Name</label>
+                <input type="text" id="name" required>
+            </div>
+            <div class="form-group">
+                <label for="email">Email Address</label>
+                <input type="email" id="email" required>
+            </div>
+            <div class="form-group">
+                <label for="phone">Mobile Number</label>
+                <input type="tel" id="phone" required>
+            </div>
+            <div class="form-group">
+                <label for="message">Additional Notes</label>
+                <textarea id="message" rows="3"></textarea>
+            </div>
+            <button type="submit" class="submit-btn">Submit Request</button>
+        </form>
+    </div>
+</div>
+
+<!-- Admin Login Modal -->
+<div class="modal" id="admin-modal">
+    <div class="modal-content">
+        <span class="close-admin">&times;</span>
+        <h2>Admin Login</h2>
+        <form id="admin-form">
+            <div class="form-group">
+                <label for="username">Username</label>
+                <input type="text" id="username" required>
+            </div>
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" required>
+            </div>
+            <button type="submit" class="submit-btn">Login</button>
+        </form>
+    </div>
+</div>
+
+<!-- Admin Product Management Modal -->
+<div class="modal" id="product-management-modal">
+    <div class="modal-content">
+        <span class="close-product-management">&times;</span>
+        <h2>Product Management</h2>
+        <button id="add-product-btn" class="add-product-btn">Add New Product</button>
+        <div id="product-list">
+            <!-- Product list will be loaded here -->
+        </div>
+    </div>
+</div>
+
+<!-- Add/Edit Product Modal -->
+<div class="modal" id="edit-product-modal">
+    <div class="modal-content">
+        <span class="close-edit-product">&times;</span>
+        <h2 id="edit-product-title">Add New Product</h2>
+        <form id="edit-product-form">
+            <div class="form-group">
+                <label for="edit-name">Product Name</label>
+                <input type="text" id="edit-name" required>
+            </div>
+            <div class="form-group">
+                <label for="edit-partNumber">Part Number</label>
+                <input type="text" id="edit-partNumber" required>
+            </div>
+            <div class="form-group">
+                <label for="edit-description">Description</label>
+                <textarea id="edit-description" rows="3"></textarea>
+            </div>
+            <div class="form-group">
+                <label for="edit-company">Company</label>
+                <input type="text" id="edit-company">
+            </div>
+            <div class="form-group">
+                <label for="edit-category">Category</label>
+                <select id="edit-category" required>
+                    <option value="module">Control Module</option>
+                    <option value="ecu">ECU</option>
+                    <option value="sensor">Sensor</option>
+                    <option value="pump">Pump</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="edit-images">Images (Comma-separated filenames)</label>
+                <input type="text" id="edit-images" required>
+            </div>
+            <button type="submit" class="submit-btn">Save Product</button>
+        </form>
+    </div>
+</div>
+
+<script>
+// Cart functionality
+let cart = JSON.parse(localStorage.getItem('cart')) || [];
+
+function updateCartCount() {
+    const count = cart.reduce((total, item) => total + item.quantity, 0);
+    const cartCount = document.querySelector('.cart-count');
+    if (cartCount) cartCount.textContent = count;
+}
+
+function addToCart(productId) {
+    const product = {
+        id: productId,
+        name: document.querySelector(`[data-product-id="${productId}"] h3`).textContent,
+        partNumber: document.querySelector(`[data-product-id="${productId}"] .part-number`).textContent,
+        quantity: 1
+    };
+    
+    const existingItem = cart.find(item => item.id === productId);
+    if (existingItem) {
+        existingItem.quantity += 1;
+    } else {
+        cart.push(product);
+    }
+    
+    localStorage.setItem('cart', JSON.stringify(cart));
+    updateCartCount();
+    showCartNotification();
+}
+
+function showCartNotification() {
+    const notification = document.createElement('div');
+    notification.className = 'notification';
+    notification.textContent = 'Item added to cart';
+    document.body.appendChild(notification);
+    
+    setTimeout(() => notification.classList.add('show'), 10);
+    setTimeout(() => {
+        notification.classList.remove('show');
+        setTimeout(() => document.body.removeChild(notification), 300);
+    }, 2000);
+}
+
+// Add to cart button functionality
+document.addEventListener('click', function(e) {
+    if (e.target.classList.contains('add-to-cart')) {
+        e.preventDefault();
+        const productId = e.target.dataset.id;
+        addToCart(productId);
+    }
+});
+
+// Initialize cart count
+updateCartCount();
+</script>
+{% endblock %}

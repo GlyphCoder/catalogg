@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Manage Products - MSHAH TUBES{% endblock %}
+
+{% block content %}
+<div class="manage-products">
+    <h1>Manage Products</h1>
+    
+    <div class="admin-actions">
+        <a href="{% url 'admin:products_product_add' %}" class="btn btn-primary">Add New Product</a>
+        <a href="{% url 'products:admin_dashboard' %}" class="btn btn-secondary">Back to Dashboard</a>
+    </div>
+    
+    <div class="products-table">
+        <table>
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Part Number</th>
+                    <th>Category</th>
+                    <th>Company</th>
+                    <th>Stock</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for product in products %}
+                <tr>
+                    <td>{{ product.name }}</td>
+                    <td>{{ product.part_number }}</td>
+                    <td>{{ product.category.name }}</td>
+                    <td>{{ product.company|default:"-" }}</td>
+                    <td>{{ product.stock }}</td>
+                    <td>
+                        <a href="{% url 'admin:products_product_change' product.id %}" class="btn btn-small btn-edit">Edit</a>
+                        <a href="{% url 'admin:products_product_delete' product.id %}" class="btn btn-small btn-delete" onclick="return confirm('Are you sure?')">Delete</a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}
+
